@@ -23,7 +23,7 @@ One-click updates, AUR, cache cleaning, mirrors and repositories – with a tray
 - **Repository editor** for `/etc/pacman.conf`: enable/disable, reorder by drag, SigLevel, add with key import, remove, raw text mode; validated with `pacman-conf`, timestamped backup, followed by a full update (no partial `-Sy`)
 - **Mirror ranking** with `rate-mirrors` for Arch, chaotic-aur and CachyOS (v3/v4 lists derived)
 - **Update check** in the background (`checkupdates` + AUR), interval off/1/6/12/24 h, tray badge, notification only for new updates
-- **Config file check** after every run and update check: finds `.pacnew`/`.pacsave` files (`pacdiff -o` + `/etc`) and sorts them. *Safe*: only comments differ, or your file still matches the previous package default (from the pacman cache) → “Use new” with backup. *Your own changes* → labelled diff (current vs. new, plus your changes vs. the old default), never replaced automatically. Also: delete, open in `meld`
+- **Config file check** after every run and update check: finds `.pacnew`/`.pacsave` files (`pacdiff -o` + `/etc`) and sorts them. *Safe*: only comments differ, it is a mirror list with active servers, or your file still matches the previous package default (from the pacman cache) → “Use new” with backup. *Your own changes* → labelled diff (current vs. new, plus your changes vs. the old default), never replaced automatically. Also: delete, open in `meld`
 - Live terminal output with in-place progress bars and Yes/No buttons for prompts
 - Light/dark mode following the desktop, with manual override
 

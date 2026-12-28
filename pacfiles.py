@@ -6,6 +6,8 @@ Safe means one of:
   B) the current file still matches the default of the previous package
      version (from the pacman cache), so the user changed nothing and the
      package only brings new defaults
+  C) a pacman mirror list: both files hold nothing but servers, and the new
+     one has at least one active (Arch ships its list fully commented out)
 Everything else is left to the user."""
 import datetime
 import difflib
@@ -68,6 +70,16 @@ def effective(text):
     return out
 
 
+def is_mirrorlist(target):
+    return os.path.dirname(target) == "/etc/pacman.d" and target.endswith("mirrorlist")
+
+
+def only_servers(text):
+    """At least one active server and no other active lines."""
+    lines = effective(text)
+    return bool(lines) and all(re.match(r"Server ?=", l) for l in lines)
+
+
 # --- previous package version from the cache ------------------------------
 def cache_dirs():
     dirs = [l.strip() for l in _run(["pacman-conf", "CacheDir"]).splitlines() if l.strip()]
@@ -124,6 +136,8 @@ def classify(path, default_lookup=old_default):
         item["state"], item["reason"] = "safe", "Current file is missing."
     elif effective(cur) == effective(new):
         item["state"], item["reason"] = "safe", "Only comments or commented-out options differ."
+    elif is_mirrorlist(target) and only_servers(cur) and only_servers(new):
+        item["state"], item["reason"] = "safe", "Mirror list: only the servers and their order differ."
     else:
         old = default_lookup(target)
         if old is not None and effective(old) == effective(cur):
