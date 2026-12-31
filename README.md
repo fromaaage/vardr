@@ -17,7 +17,7 @@ One-click updates, AUR, cache cleaning, mirrors and repositories – with a tray
 - **Update all**: system update → AUR → cache cleaning in one run, stops at the first failing step
 - **Custom update command**: defaults to `garuda-update` on Garuda Linux, `pacman -Syu` elsewhere; optionally run as root via pkexec
 - **AUR updates** with paru or yay, run as your user (`-Sua --sudo pkexec`)
-- **Cache cleaning** with `paccache`: keep the last 1–3 versions, drop uninstalled packages; pacman cache and AUR build directories
+- **Cache cleaning** with `paccache`: keep the last 1–3 versions, drop uninstalled packages; pacman cache and AUR build directories, including source downloads of old versions
 - **Fix command** (optional; on Garuda `garuda-health --fix`, followed by `limine-update` if installed), optionally as last step of Update all
 - **One password per run** thanks to a polkit rule (see Notes)
 - **Repository editor** for `/etc/pacman.conf`: enable/disable, reorder by drag, SigLevel, add with key import, remove, raw text mode; validated with `pacman-conf`, timestamped backup, followed by a full update (no partial `-Sy`)

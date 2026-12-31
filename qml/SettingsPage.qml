@@ -127,7 +127,7 @@ ScrollView {
                 }
             }
         }
-        Footnote { text: "Uninstalled packages are always removed. Applies to pacman and AUR build caches." }
+        Footnote { text: "Uninstalled packages are always removed. Applies to pacman and AUR build caches. AUR source downloads are kept for the current version only." }
         Text {
             text: "varðr " + Qt.application.version
             font.pixelSize: 12

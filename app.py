@@ -21,7 +21,7 @@ from repos import RepoEditor, mirrors_script
 from runner import SUDO_WRAPPER, Runner, helper_installed
 from settings import Settings
 
-__version__ = "1.2.1"
+__version__ = "1.2.2"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 APP_ID = "vardr"
@@ -132,9 +132,10 @@ class Actions(QObject):
         cdirs = " ".join("-c " + shlex.quote(d) for d in dirs)
         roots = " ".join(shlex.quote(os.path.expanduser(r)) for r in ("~/.cache/paru", "~/.cache/yay")
                          if os.path.isdir(os.path.expanduser(r)))
+        srcclean = shlex.join([sys.executable, os.path.join(HERE, "srcclean.py"), *dirs])
         return self.runner.start(
-            f"paccache -rk{k} {cdirs}; paccache -ruk0 {cdirs}; echo; du -sh {roots}",
-            display=f"paccache -rk{k}; paccache -ruk0  ({len(dirs)} AUR build dirs)")
+            f"paccache -rk{k} {cdirs}; paccache -ruk0 {cdirs}; {srcclean}; echo; du -sh {roots}",
+            display=f"paccache -rk{k}; paccache -ruk0; remove old sources  ({len(dirs)} AUR build dirs)")
 
     def _fix(self):
         cmd = self.settings.get("fix_command").strip()
